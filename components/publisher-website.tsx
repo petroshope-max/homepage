@@ -30,7 +30,7 @@ export default function PublisherWebsite() {
   }, [menuOpen, closeMenu])
 
   return (
-    <div className="min-h-screen min-h-[100dvh] bg-background text-foreground overflow-x-clip">
+    <div className="min-h-[100dvh] min-w-0 bg-background text-foreground">
       {/* Navigation */}
       <nav
         className="sticky top-0 z-50 border-b border-border bg-background/95 pt-[env(safe-area-inset-top)] backdrop-blur supports-[backdrop-filter]:bg-background/60"
@@ -127,13 +127,17 @@ export default function PublisherWebsite() {
       {/* Hero Section */}
       <section className="hero-gradient px-[max(0.75rem,env(safe-area-inset-left))] py-14 pr-[max(0.75rem,env(safe-area-inset-right))] sm:px-4 sm:py-20 md:py-28 lg:py-32">
         <div className="mx-auto max-w-7xl sm:px-2 lg:px-4">
-          <div className="max-w-3xl">
-            <h1 className="mb-5 text-[clamp(1.5rem,5.5vw,3.75rem)] font-serif font-normal leading-[1.15] tracking-tight text-foreground sm:mb-6 md:leading-tight">
-              문학의 새로운 가능성을 여는 출판사
-            </h1>
-            <p className="mb-7 text-base leading-relaxed text-muted-foreground sm:mb-8 sm:text-lg md:text-xl">
-              Taedo Books는 우수한 작품을 발굴하고 독자들에게 의미 있는 이야기를 전달하는 현대적인 출판사입니다.
-            </p>
+          <div className="w-full max-w-full space-y-5 sm:space-y-6">
+            <div className="max-w-full overflow-x-auto overscroll-x-contain [scrollbar-width:none] [-webkit-overflow-scrolling:touch] [&::-webkit-scrollbar]:hidden">
+              <h1 className="whitespace-nowrap font-serif text-[clamp(1.375rem,4.5vw,3.75rem)] font-normal leading-[1.2] tracking-tight text-foreground">
+                문학의 새로운 가능성을 여는 출판사
+              </h1>
+            </div>
+            <div className="max-w-full overflow-x-auto overscroll-x-contain [scrollbar-width:none] [-webkit-overflow-scrolling:touch] [&::-webkit-scrollbar]:hidden">
+              <p className="whitespace-nowrap text-sm leading-normal text-muted-foreground sm:text-base md:text-lg lg:text-xl">
+                Taedo Books는 우수한 작품을 발굴하고 독자들에게 의미 있는 이야기를 전달하는 현대적인 출판사입니다.
+              </p>
+            </div>
             <div className="flex flex-col gap-3 sm:flex-row sm:gap-4">
               <Button
                 size="lg"
@@ -154,8 +158,10 @@ export default function PublisherWebsite() {
       >
         <div className="mx-auto max-w-7xl sm:px-2 lg:px-4">
           <div className="mb-8 sm:mb-12">
-            <h2 className="mb-3 font-serif text-2xl sm:text-3xl md:text-4xl">판매 중인 도서</h2>
-            <p className="text-base text-muted-foreground sm:text-lg">Taedo Books에서 출판한 도서를 만나보세요</p>
+            <h2 className="mb-3 break-keep font-serif text-2xl sm:text-3xl md:text-4xl">판매 중인 도서</h2>
+            <p className="break-keep text-base text-muted-foreground sm:text-lg">
+              Taedo Books에서 출판한 도서를 만나보세요
+            </p>
           </div>
 
           <div className="mb-12 overflow-hidden rounded-xl border border-border bg-card sm:mb-16 sm:rounded-2xl">
@@ -172,13 +178,17 @@ export default function PublisherWebsite() {
                 />
               </div>
               <div className="flex min-w-0 flex-col justify-center p-5 sm:p-8 md:p-10 lg:p-12">
-                <div className="mb-3 inline-flex w-fit max-w-full items-center rounded-full bg-accent/10 px-3 py-1 text-xs font-medium text-accent sm:mb-4 sm:text-sm">
+                <div className="mb-3 inline-flex w-fit max-w-full items-center rounded-full bg-accent/10 px-3 py-1 text-xs font-medium text-accent break-keep sm:mb-4 sm:text-sm">
                   Amazon에서 판매중
                 </div>
-                <h3 className="mb-2 font-serif text-2xl sm:text-3xl md:text-4xl">The Purpose of Time</h3>
-                <p className="mb-3 font-serif text-base text-accent/80 sm:mb-4 sm:text-lg">The Secret Of Personal Growth</p>
-                <p className="mb-2 text-sm font-medium text-muted-foreground sm:text-base">저자: Peter Kim</p>
-                <p className="mb-6 text-sm leading-relaxed text-muted-foreground sm:text-base">
+                <h3 className="mb-2 font-serif text-2xl break-words sm:text-3xl md:text-4xl">The Purpose of Time</h3>
+                <p className="mb-3 font-serif text-base break-words text-accent/80 sm:mb-4 sm:text-lg">
+                  The Secret Of Personal Growth
+                </p>
+                <p className="mb-2 break-keep text-sm font-medium text-muted-foreground sm:text-base">
+                  저자: Peter Kim
+                </p>
+                <p className="mb-6 break-keep text-sm leading-relaxed text-muted-foreground sm:text-base">
                   이 책은 개인의 성장과 자기계발을 위한 깊이 있는 통찰력을 제공합니다. 시간의 의미를 재발견하고, 더 의미 있는 삶을 살기 위한 실질적인 조언과 영감을 담고 있습니다. 현대인이 놓치고 있는 성장의 비결을 찾아보세요.
                 </p>
                 <div className="flex flex-col gap-3 sm:flex-row sm:gap-4">
@@ -202,7 +212,7 @@ export default function PublisherWebsite() {
           </div>
 
           <div className="mb-8 sm:mb-12">
-            <h3 className="font-serif text-xl text-muted-foreground sm:text-2xl">출간 예정</h3>
+            <h3 className="break-keep font-serif text-xl text-muted-foreground sm:text-2xl">출간 예정</h3>
           </div>
 
           <div className="grid grid-cols-1 gap-8 sm:gap-10 md:grid-cols-2">
@@ -213,9 +223,9 @@ export default function PublisherWebsite() {
                 </div>
                 <div className="absolute inset-0 bg-black/0 transition duration-300 group-hover:bg-black/20" />
               </div>
-              <h3 className="mb-2 font-serif text-lg sm:text-xl">시간의 목적</h3>
-              <p className="mb-2 text-sm text-muted-foreground sm:mb-3 sm:text-base">출간 예정</p>
-              <p className="text-sm leading-relaxed text-muted-foreground">곧 공개될 새로운 작품을 기대해주세요.</p>
+              <h3 className="mb-2 break-keep font-serif text-lg sm:text-xl">시간의 목적</h3>
+              <p className="mb-2 break-keep text-sm text-muted-foreground sm:mb-3 sm:text-base">출간 예정</p>
+              <p className="break-keep text-sm leading-relaxed text-muted-foreground">곧 공개될 새로운 작품을 기대해주세요.</p>
             </article>
 
             <article className="group min-w-0 cursor-pointer">
@@ -225,9 +235,9 @@ export default function PublisherWebsite() {
                 </div>
                 <div className="absolute inset-0 bg-black/0 transition duration-300 group-hover:bg-black/20" />
               </div>
-              <h3 className="mb-2 font-serif text-lg sm:text-xl">사람은 문제다</h3>
-              <p className="mb-2 text-sm text-muted-foreground sm:mb-3 sm:text-base">출간 예정</p>
-              <p className="text-sm leading-relaxed text-muted-foreground">준비 중인 작품입니다.</p>
+              <h3 className="mb-2 break-keep font-serif text-lg sm:text-xl">사람은 문제다</h3>
+              <p className="mb-2 break-keep text-sm text-muted-foreground sm:mb-3 sm:text-base">출간 예정</p>
+              <p className="break-keep text-sm leading-relaxed text-muted-foreground">준비 중인 작품입니다.</p>
             </article>
           </div>
         </div>
@@ -241,8 +251,8 @@ export default function PublisherWebsite() {
         <div className="mx-auto max-w-5xl sm:px-2 lg:px-4">
           <div className="grid grid-cols-1 items-center gap-10 md:grid-cols-[minmax(0,0.7fr)_minmax(0,1.3fr)] md:gap-12">
             <div className="order-2 flex min-w-0 flex-col justify-center md:order-1">
-              <h2 className="mb-5 font-serif text-2xl sm:mb-6 sm:text-3xl md:text-4xl">우리에 대해</h2>
-              <p className="text-sm leading-relaxed text-muted-foreground sm:text-base">
+              <h2 className="mb-5 break-keep font-serif text-2xl sm:mb-6 sm:text-3xl md:text-4xl">우리에 대해</h2>
+              <p className="break-keep text-sm leading-relaxed text-muted-foreground sm:text-base">
                 Taedo Books는 2024년에 설립되어 독자의 생활과 삶에 도움을 주기 위해 노력하는 출판사입니다. 의미 있고 재미있는 이야기들이 세상에 전해지도록 하는 것이 우리의 목표입니다. 품질 있는 출판, 창의로운 편집, 그리고 진정성 있는 마케팅을 통해 한국 출판 산업의 발전에 기여하겠습니다.
               </p>
             </div>
@@ -264,7 +274,9 @@ export default function PublisherWebsite() {
       {/* Our Services */}
       <section className="px-[max(0.75rem,env(safe-area-inset-left))] py-14 pr-[max(0.75rem,env(safe-area-inset-right))] sm:px-4 md:py-24 lg:py-32">
         <div className="mx-auto max-w-7xl sm:px-2 lg:px-4">
-          <h2 className="mb-8 font-serif text-2xl sm:mb-10 sm:text-3xl md:mb-12 md:text-4xl">우리의 서비스</h2>
+          <h2 className="mb-8 break-keep font-serif text-2xl sm:mb-10 sm:text-3xl md:mb-12 md:text-4xl">
+            우리의 서비스
+          </h2>
           <div className="grid grid-cols-1 gap-6 sm:gap-8 md:grid-cols-2">
             <div className="min-w-0 rounded-lg border border-border bg-card p-5 sm:p-8">
               <div className="mb-4 flex size-11 shrink-0 items-center justify-center rounded-lg bg-accent/10 sm:size-12">
@@ -272,8 +284,8 @@ export default function PublisherWebsite() {
                   📚
                 </span>
               </div>
-              <h3 className="mb-2 text-lg font-semibold sm:mb-3 sm:text-xl">도서 출판</h3>
-              <p className="text-sm leading-relaxed text-muted-foreground sm:text-base">
+              <h3 className="mb-2 break-keep text-lg font-semibold sm:mb-3 sm:text-xl">도서 출판</h3>
+              <p className="break-keep text-sm leading-relaxed text-muted-foreground sm:text-base">
                 다양한 분야의 우수 도서를 정성스럽게 출판합니다.
               </p>
             </div>
@@ -283,8 +295,8 @@ export default function PublisherWebsite() {
                   ✏️
                 </span>
               </div>
-              <h3 className="mb-2 text-lg font-semibold sm:mb-3 sm:text-xl">편집 컨설팅</h3>
-              <p className="text-sm leading-relaxed text-muted-foreground sm:text-base">
+              <h3 className="mb-2 break-keep text-lg font-semibold sm:mb-3 sm:text-xl">편집 컨설팅</h3>
+              <p className="break-keep text-sm leading-relaxed text-muted-foreground sm:text-base">
                 전문 편집인의 맞춤형 컨설팅으로 작품의 완성도를 높입니다.
               </p>
             </div>
@@ -295,18 +307,22 @@ export default function PublisherWebsite() {
       {/* Newsletter */}
       <section className="bg-card px-[max(0.75rem,env(safe-area-inset-left))] py-12 pr-[max(0.75rem,env(safe-area-inset-right))] sm:px-4 md:py-20 lg:py-24">
         <div className="mx-auto max-w-2xl sm:px-2 lg:px-4">
-          <h2 className="mb-3 text-center font-serif text-2xl sm:mb-4 sm:text-3xl">신간 소식 구독하기</h2>
-          <p className="mb-6 text-center text-sm text-muted-foreground sm:mb-8 sm:text-base">
+          <h2 className="mb-3 text-center font-serif text-2xl break-keep sm:mb-4 sm:text-3xl">신간 소식 구독하기</h2>
+          <p className="mb-6 break-keep text-center text-sm text-muted-foreground sm:mb-8 sm:text-base">
             Taedo Books의 최신 소식과 신간 정보를 이메일로 받아보세요.
           </p>
-          <form className="flex flex-col gap-3 sm:flex-row sm:items-stretch">
+          <form
+            className="flex flex-col gap-3 sm:flex-row sm:items-stretch"
+            onSubmit={(e) => e.preventDefault()}
+          >
             <Input
               type="email"
               placeholder="이메일을 입력해주세요"
+              required
               className="min-h-11 flex-1 bg-background text-foreground"
             />
             <Button
-              type="button"
+              type="submit"
               className="min-h-11 w-full shrink-0 bg-accent text-white hover:bg-accent/90 sm:w-auto sm:px-6"
             >
               구독하기
@@ -318,16 +334,23 @@ export default function PublisherWebsite() {
       {/* Contact Section */}
       <section
         id="contact"
-        className="px-[max(0.75rem,env(safe-area-inset-left))] py-14 pb-[max(1.5rem,env(safe-area-inset-bottom))] pr-[max(0.75rem,env(safe-area-inset-right))] sm:px-4 md:py-24 lg:py-32"
+        className="px-[max(0.75rem,env(safe-area-inset-left))] pt-14 pb-14 pr-[max(0.75rem,env(safe-area-inset-right))] sm:px-4 md:pt-24 md:pb-24 lg:pt-32 lg:pb-32"
       >
         <div className="mx-auto max-w-7xl sm:px-2 lg:px-4">
-          <h2 className="mb-8 font-serif text-2xl sm:mb-10 sm:text-3xl md:mb-12 md:text-4xl">연락처</h2>
+          <h2 className="mb-8 break-keep font-serif text-2xl sm:mb-10 sm:text-3xl md:mb-12 md:text-4xl">연락처</h2>
           <div className="grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-4 lg:gap-10">
             <div className="flex min-w-0 gap-3 sm:gap-4">
               <Mail className="mt-0.5 size-5 shrink-0 text-accent sm:size-6" aria-hidden />
               <div className="min-w-0">
                 <h3 className="mb-1 text-sm font-semibold sm:mb-2 sm:text-base">이메일</h3>
-                <p className="break-all text-sm text-muted-foreground sm:text-base">taedobooks@naver.com</p>
+                <p className="max-w-full break-keep text-sm text-muted-foreground sm:text-base">
+                  <a
+                    href="mailto:taedobooks@naver.com"
+                    className="underline-offset-4 hover:underline"
+                  >
+                    taedobooks@naver.com
+                  </a>
+                </p>
               </div>
             </div>
             <div className="flex min-w-0 gap-3 sm:gap-4">
@@ -352,7 +375,7 @@ export default function PublisherWebsite() {
               <MapPin className="mt-0.5 size-5 shrink-0 text-accent sm:size-6" aria-hidden />
               <div className="min-w-0">
                 <h3 className="mb-1 text-sm font-semibold sm:mb-2 sm:text-base">주소</h3>
-                <p className="text-sm leading-relaxed text-muted-foreground [overflow-wrap:anywhere] sm:text-base">
+                <p className="break-keep text-sm leading-relaxed text-muted-foreground sm:text-base">
                   경기도 용인시 수지구 광교마을로 83, 5층 (상현동, 위너스타워)
                 </p>
               </div>
@@ -363,19 +386,23 @@ export default function PublisherWebsite() {
             id="inquiry"
             className="mt-10 rounded-lg border border-border bg-card p-5 sm:mt-12 sm:p-8 md:p-10 lg:p-12"
           >
-            <h3 className="mb-5 font-serif text-xl sm:mb-6 sm:text-2xl">문의</h3>
-            <form className="space-y-4">
+            <h3 className="mb-5 break-keep font-serif text-xl sm:mb-6 sm:text-2xl">문의</h3>
+            <form
+              className="space-y-4"
+              onSubmit={(e) => e.preventDefault()}
+            >
               <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
-                <Input placeholder="성명" className="min-h-11 bg-background text-foreground" />
-                <Input type="email" placeholder="이메일" className="min-h-11 bg-background text-foreground" />
+                <Input required placeholder="성명" className="min-h-11 bg-background text-foreground" />
+                <Input required type="email" placeholder="이메일" className="min-h-11 bg-background text-foreground" />
               </div>
-              <Input placeholder="제목" className="min-h-11 bg-background text-foreground" />
+              <Input required placeholder="제목" className="min-h-11 bg-background text-foreground" />
               <textarea
+                required
                 placeholder="메시지를 입력해주세요"
                 rows={5}
                 className="min-h-[7.5rem] w-full min-w-0 resize-y rounded-md border border-input bg-background px-3 py-2 text-base text-foreground placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring md:text-sm"
               />
-              <Button type="button" className="min-h-11 w-full bg-accent text-white hover:bg-accent/90">
+              <Button type="submit" className="min-h-11 w-full bg-accent text-white hover:bg-accent/90">
                 보내기
               </Button>
             </form>
@@ -384,7 +411,7 @@ export default function PublisherWebsite() {
       </section>
 
       {/* Footer */}
-      <footer className="border-t border-border bg-card px-[max(0.75rem,env(safe-area-inset-left))] py-10 pr-[max(0.75rem,env(safe-area-inset-right))] pb-[max(2rem,env(safe-area-inset-bottom))] sm:px-4 sm:py-12">
+      <footer className="border-t border-border bg-card px-[max(0.75rem,env(safe-area-inset-left))] pt-10 pb-[max(2.5rem,env(safe-area-inset-bottom))] pr-[max(0.75rem,env(safe-area-inset-right))] sm:px-4 sm:pt-12 sm:pb-[max(3rem,env(safe-area-inset-bottom))]">
         <div className="mx-auto max-w-7xl sm:px-2 lg:px-4">
           <div className="mb-8 grid grid-cols-1 gap-8 sm:grid-cols-2 md:grid-cols-3 md:gap-10">
             <div className="min-w-0">
@@ -394,7 +421,7 @@ export default function PublisherWebsite() {
                 </div>
                 <span className="font-semibold">Taedo Books</span>
               </div>
-              <p className="text-sm text-muted-foreground">미래를 열어가는 출판사</p>
+              <p className="break-keep text-sm text-muted-foreground">미래를 열어가는 출판사</p>
             </div>
             <div>
               <h4 className="mb-3 font-semibold sm:mb-4">빠른 링크</h4>

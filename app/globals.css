@@ -130,5 +130,8 @@
   }
   body {
     @apply bg-background text-foreground;
+    /* 한·중·일 문맥에서 어절 단위로 줄바꿈(출판사 → 출/판사 금지) */
+    word-break: keep-all;
+    overflow-wrap: break-word;
   }
 }

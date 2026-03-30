@@ -30,16 +30,16 @@ export const viewport: Viewport = {
 
 export const metadata: Metadata = {
   metadataBase: getSiteUrl(),
-  title: 'Taedo Books - Quality Publishing',
-  description: 'Taedo Books is a modern publishing house dedicated to bringing exceptional stories to readers worldwide.',
-  generator: 'v0.app',
+  title: 'Taedo Books | 문학의 새로운 가능성을 여는 출판사',
+  description:
+    'Taedo Books는 우수한 작품을 발굴하고 독자들에게 의미 있는 이야기를 전달하는 현대적인 출판사입니다.',
   openGraph: {
     type: 'website',
     locale: 'ko_KR',
     siteName: 'Taedo Books',
-    title: 'Taedo Books',
+    title: 'Taedo Books | 문학의 새로운 가능성을 여는 출판사',
     description:
-      'Taedo Books는 우수한 작품을 발굴하고 독자에게 의미 있는 이야기를 전하는 출판사입니다.',
+      'Taedo Books는 우수한 작품을 발굴하고 독자들에게 의미 있는 이야기를 전달하는 현대적인 출판사입니다.',
   },
   icons: {
     icon: [
@@ -67,7 +67,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="ko" className={`dark ${geistSans.variable} ${geistMono.variable}`}>
-      <body className={`${geistSans.className} antialiased overflow-x-clip`}>
+      <body className={`${geistSans.className} antialiased`}>
         {children}
         <Analytics />
       </body>
