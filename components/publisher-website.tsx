@@ -10,11 +10,61 @@ const scrollTo = (id: string) => {
   if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' })
 }
 
+type FormStatus = 'idle' | 'sending' | 'sent' | 'error'
+
+const AJAX_ENDPOINT = 'https://formsubmit.co/ajax/taedobooks@naver.com'
+
 export default function PublisherWebsite() {
   const [menuOpen, setMenuOpen] = useState(false)
   const mobileNavId = useId()
+  const [newsletterStatus, setNewsletterStatus] = useState<FormStatus>('idle')
+  const [inquiryStatus, setInquiryStatus] = useState<FormStatus>('idle')
 
   const closeMenu = useCallback(() => setMenuOpen(false), [])
+
+  const handleNewsletter = useCallback(async (e: React.FormEvent<HTMLFormElement>) => {
+    e.preventDefault()
+    setNewsletterStatus('sending')
+    const data = Object.fromEntries(new FormData(e.currentTarget))
+    try {
+      const res = await fetch(AJAX_ENDPOINT, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+        body: JSON.stringify({
+          _subject: '[Taedo Books] 뉴스레터 구독 신청',
+          이메일: data.newsletterEmail,
+        }),
+      })
+      if (!res.ok) throw new Error()
+      setNewsletterStatus('sent')
+    } catch {
+      setNewsletterStatus('error')
+    }
+  }, [])
+
+  const handleInquiry = useCallback(async (e: React.FormEvent<HTMLFormElement>) => {
+    e.preventDefault()
+    setInquiryStatus('sending')
+    const data = Object.fromEntries(new FormData(e.currentTarget))
+    try {
+      const res = await fetch(AJAX_ENDPOINT, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+        body: JSON.stringify({
+          _subject: '[Taedo Books] 홈페이지 문의 접수',
+          성명: data.name,
+          이메일: data.email,
+          제목: data.subject,
+          메시지: data.message,
+        }),
+      })
+      if (!res.ok) throw new Error()
+      setInquiryStatus('sent')
+      ;(e.target as HTMLFormElement).reset()
+    } catch {
+      setInquiryStatus('error')
+    }
+  }, [])
 
   useEffect(() => {
     if (!menuOpen) return
@@ -311,23 +361,37 @@ export default function PublisherWebsite() {
           <p className="mb-6 break-keep text-center text-sm text-muted-foreground sm:mb-8 sm:text-base">
             Taedo Books의 최신 소식과 신간 정보를 이메일로 받아보세요.
           </p>
-          <form
-            className="flex flex-col gap-3 sm:flex-row sm:items-stretch"
-            onSubmit={(e) => e.preventDefault()}
-          >
-            <Input
-              type="email"
-              placeholder="이메일을 입력해주세요"
-              required
-              className="min-h-11 flex-1 bg-background text-foreground"
-            />
-            <Button
-              type="submit"
-              className="min-h-11 w-full shrink-0 bg-accent text-white hover:bg-accent/90 sm:w-auto sm:px-6"
+          {newsletterStatus === 'sent' ? (
+            <div className="flex min-h-11 items-center justify-center rounded-lg border border-accent/30 bg-accent/10 px-4 py-3 text-center text-sm font-medium text-accent sm:text-base">
+              ✓ 이메일이 전송되었습니다. 구독해 주셔서 감사합니다!
+            </div>
+          ) : (
+            <form
+              className="flex flex-col gap-3 sm:flex-row sm:items-stretch"
+              onSubmit={handleNewsletter}
             >
-              구독하기
-            </Button>
-          </form>
+              <Input
+                type="email"
+                name="newsletterEmail"
+                placeholder="이메일을 입력해주세요"
+                required
+                disabled={newsletterStatus === 'sending'}
+                className="min-h-11 flex-1 bg-background text-foreground"
+              />
+              <Button
+                type="submit"
+                disabled={newsletterStatus === 'sending'}
+                className="min-h-11 w-full shrink-0 bg-accent text-white hover:bg-accent/90 disabled:opacity-60 sm:w-auto sm:px-6"
+              >
+                {newsletterStatus === 'sending' ? '전송 중…' : '구독하기'}
+              </Button>
+              {newsletterStatus === 'error' && (
+                <p className="mt-1 text-xs text-destructive sm:col-span-2">
+                  전송에 실패했습니다. 잠시 후 다시 시도해 주세요.
+                </p>
+              )}
+            </form>
+          )}
         </div>
       </section>
 
@@ -387,25 +451,58 @@ export default function PublisherWebsite() {
             className="mt-10 rounded-lg border border-border bg-card p-5 sm:mt-12 sm:p-8 md:p-10 lg:p-12"
           >
             <h3 className="mb-5 break-keep font-serif text-xl sm:mb-6 sm:text-2xl">문의</h3>
-            <form
-              className="space-y-4"
-              onSubmit={(e) => e.preventDefault()}
-            >
-              <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
-                <Input required placeholder="성명" className="min-h-11 bg-background text-foreground" />
-                <Input required type="email" placeholder="이메일" className="min-h-11 bg-background text-foreground" />
+            {inquiryStatus === 'sent' ? (
+              <div className="flex min-h-[8rem] items-center justify-center rounded-lg border border-accent/30 bg-accent/10 px-4 py-6 text-center text-sm font-medium text-accent sm:text-base">
+                ✓ 이메일이 전송되었습니다. 빠른 시일 내에 답변 드리겠습니다!
               </div>
-              <Input required placeholder="제목" className="min-h-11 bg-background text-foreground" />
-              <textarea
-                required
-                placeholder="메시지를 입력해주세요"
-                rows={5}
-                className="min-h-[7.5rem] w-full min-w-0 resize-y rounded-md border border-input bg-background px-3 py-2 text-base text-foreground placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring md:text-sm"
-              />
-              <Button type="submit" className="min-h-11 w-full bg-accent text-white hover:bg-accent/90">
-                보내기
-              </Button>
-            </form>
+            ) : (
+              <form className="space-y-4" onSubmit={handleInquiry}>
+                <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
+                  <Input
+                    required
+                    name="name"
+                    placeholder="성명"
+                    disabled={inquiryStatus === 'sending'}
+                    className="min-h-11 bg-background text-foreground"
+                  />
+                  <Input
+                    required
+                    name="email"
+                    type="email"
+                    placeholder="이메일"
+                    disabled={inquiryStatus === 'sending'}
+                    className="min-h-11 bg-background text-foreground"
+                  />
+                </div>
+                <Input
+                  required
+                  name="subject"
+                  placeholder="제목"
+                  disabled={inquiryStatus === 'sending'}
+                  className="min-h-11 bg-background text-foreground"
+                />
+                <textarea
+                  required
+                  name="message"
+                  placeholder="메시지를 입력해주세요"
+                  rows={5}
+                  disabled={inquiryStatus === 'sending'}
+                  className="min-h-[7.5rem] w-full min-w-0 resize-y rounded-md border border-input bg-background px-3 py-2 text-base text-foreground placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring disabled:opacity-60 md:text-sm"
+                />
+                {inquiryStatus === 'error' && (
+                  <p className="text-xs text-destructive">
+                    전송에 실패했습니다. 잠시 후 다시 시도해 주세요.
+                  </p>
+                )}
+                <Button
+                  type="submit"
+                  disabled={inquiryStatus === 'sending'}
+                  className="min-h-11 w-full bg-accent text-white hover:bg-accent/90 disabled:opacity-60"
+                >
+                  {inquiryStatus === 'sending' ? '전송 중…' : '보내기'}
+                </Button>
+              </form>
+            )}
           </div>
         </div>
       </section>
